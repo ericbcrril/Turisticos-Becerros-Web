@@ -5,7 +5,7 @@ import {
   FaLandmark, FaGraduationCap, FaGlassCheers, FaBriefcase, FaRoute,
   FaMapMarkerAlt, FaCalendarAlt, FaStar, FaPause, FaPlay,
 } from 'react-icons/fa';
-import { contactos, principal, unidades, destinos, servicios, amenidades, faqs, linkWhatsApp, unidadSugerida } from '../data/becerros';
+import { contactos, principal, unidades, destinos, destinosGaleria, servicios, amenidades, faqs, linkWhatsApp, unidadSugerida } from '../data/becerros';
 
 export const BotonWA = ({ children = 'Cotizar por WhatsApp', className = 'btn-wa', ...props }) => (
   <a className={className} href={linkWhatsApp(props)} target="_blank" rel="noreferrer">
@@ -183,17 +183,23 @@ export function Destinos() {
   return (
     <section className="tb-section tb-dark" id="destinos">
       <div className="tb-wrap">
-        <Encabezado claro eyebrow="Destinos" titulo="Desde Guadalajara, a donde quieras ir" sub="Estos son los destinos más pedidos. Si el tuyo no aparece, también lo cotizamos." />
+        <Encabezado claro eyebrow="Galería de destinos" titulo="Destinos frecuentes desde Guadalajara" sub="Playas, peregrinaciones y pueblos que nuestros grupos piden seguido. Si el tuyo no aparece, también lo cotizamos." />
         <div className="tb-destinations">
-          {destinos.map((d, i) => (
-            <article className="tb-destination" key={d}>
-              <span>{String(i + 1).padStart(2, '0')}</span>
-              <h3><FaMapMarkerAlt /> {d}</h3>
-              <p>Viaje grupal con chofer y cotización a la medida.</p>
-              <BotonWA className="btn-link btn-link-light" destino={d}>Cotizar a {d} <FaArrowRight /></BotonWA>
+          {destinosGaleria.map((d) => (
+            <article className="tb-destination" key={d.nombre}>
+              <div className="tb-destination-media">
+                <img loading="lazy" src={d.img} alt={`Destino frecuente: ${d.nombre}`} />
+                <span className="tb-destination-credit">{d.credito}</span>
+              </div>
+              <div className="tb-destination-body">
+                <h3><FaMapMarkerAlt /> {d.nombre}</h3>
+                <p>{d.linea}</p>
+                <BotonWA className="btn-wa btn-small" destino={d.nombre}>Cotizar a {d.nombre}</BotonWA>
+              </div>
             </article>
           ))}
         </div>
+        <p className="tb-destinations-note">También viajamos a Ciudad de México, pueblos mágicos y rutas a medida a toda la República.</p>
       </div>
     </section>
   );

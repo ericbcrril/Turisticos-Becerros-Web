@@ -15,7 +15,15 @@ export const unidades = [
   { id:'paradiso', nombre:'Paradiso', capacidad:46, img:'/images/buses/paradiso/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
   { id:'viaggio', nombre:'Viaggio', capacidad:46, img:'/images/buses/viaggio/0.svg', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
 ];
-export const destinos = ['Puerto Vallarta','Mazatlán','Manzanillo','Costa Nayarita','Ciudad de México','Pueblos mágicos','Tequila','Mazamitla','Otro destino en la República'];
+export const destinos = ['Puerto Vallarta','Mazatlán','Manzanillo','Costa Nayarita','San Juan de los Lagos','Talpa de Allende','Ciudad de México','Pueblos mágicos','Otro destino en la República'];
+export const destinosGaleria = [
+  { nombre:'Mazatlán', img:'/images/destinos/mazatlan.svg', linea:'Malecón, playa y atardeceres para viajar en grupo.', credito:'Foto: DogeGamer2015MZT · CC0' },
+  { nombre:'Puerto Vallarta', img:'/images/destinos/puerto-vallarta.svg', linea:'Bahía, malecón y escapadas de fin de semana.', credito:'Foto: Sailverz · CC BY 4.0' },
+  { nombre:'Manzanillo', img:'/images/destinos/manzanillo.svg', linea:'Bahías tranquilas para familias y grupos grandes.', credito:'Foto: Ale Ramos M · CC BY-SA 4.0' },
+  { nombre:'Costa Nayarita', img:'/images/destinos/costa-nayarita.svg', linea:'Punta de Mita, Guayabitos y playas de la Riviera.', credito:'Foto: Wikimedia Commons · CC BY-SA' },
+  { nombre:'San Juan de los Lagos', img:'/images/destinos/san-juan-de-los-lagos.svg', linea:'Peregrinaciones y visitas a la basílica en grupo.', credito:'Foto: Wikimedia Commons' },
+  { nombre:'Talpa de Allende', img:'/images/destinos/talpa.svg', linea:'Ruta de fe y pueblo mágico entre montañas.', credito:'Foto: Wikimedia Commons · CC BY-SA' },
+];
 export const servicios = [
   ['Viajes a la playa','Grupos a Vallarta, Mazatlán, Manzanillo y Costa Nayarita.'],
   ['Pueblos mágicos','Escapadas y excursiones desde Guadalajara.'],
