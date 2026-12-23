@@ -25,7 +25,7 @@ export function Hero() {
   return (
     <section className="tb-hero">
       <div className="tb-hero-media" aria-hidden="true">
-        <img src="/images/buses/viaggio/webp/0.webp" alt="" />
+        <img src="/images/buses/viaggio/0.svg" alt="" />
       </div>
       <div className="tb-wrap tb-hero-content">
         <p className="tb-hero-badge"><FaStar /> Renta de autobuses · Guadalajara, Jalisco</p>

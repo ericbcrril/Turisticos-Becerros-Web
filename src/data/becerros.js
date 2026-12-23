@@ -9,11 +9,11 @@ export const redes = {
   instagram: 'https://www.instagram.com/turisticos_becerros',
 };
 export const unidades = [
-  { id:'halcon-110', nombre:'Halcón 110', capacidad:28, img:'/images/buses/halcon-110/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
-  { id:'jaguar', nombre:'Jaguar', capacidad:34, img:'/images/buses/jaguar/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
-  { id:'paradiso-1850', nombre:'Paradiso 1850', capacidad:46, img:'/images/buses/paradiso-1850/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','TV de entretenimiento'] },
+  { id:'halcon-110', nombre:'Halcón 110', capacidad:28, img:'/images/buses/halcon-110/0.svg', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
+  { id:'jaguar', nombre:'Jaguar', capacidad:34, img:'/images/buses/jaguar/0.svg', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
+  { id:'paradiso-1850', nombre:'Paradiso 1850', capacidad:46, img:'/images/buses/paradiso-1850/0.svg', extra:['Asientos reclinables','Aire acondicionado','Baño','TV de entretenimiento'] },
   { id:'paradiso', nombre:'Paradiso', capacidad:46, img:'/images/buses/paradiso/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
-  { id:'viaggio', nombre:'Viaggio', capacidad:46, img:'/images/buses/viaggio/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
+  { id:'viaggio', nombre:'Viaggio', capacidad:46, img:'/images/buses/viaggio/0.svg', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
 ];
 export const destinos = ['Puerto Vallarta','Mazatlán','Manzanillo','Costa Nayarita','Ciudad de México','Pueblos mágicos','Tequila','Mazamitla','Otro destino en la República'];
 export const servicios = [
