@@ -25,7 +25,7 @@ export function Hero() {
   return (
     <section className="tb-hero">
       <div className="tb-hero-media" aria-hidden="true">
-        <img src="/images/buses/paradiso/webp/0.webp" alt="" />
+        <img src="/images/buses/viaggio/webp/0.webp" alt="" />
       </div>
       <div className="tb-wrap tb-hero-content">
         <p className="tb-hero-badge"><FaStar /> Renta de autobuses · Guadalajara, Jalisco</p>
@@ -52,7 +52,7 @@ export function Hero() {
 export function TresPreguntas() {
   const items = [
     [<FaCalculator />, '¿Cuánto cuesta?', 'Depende de destino, fecha y pasajeros. Arma tu cotización sin compromiso.', '#cotizador', 'Cotizar ahora'],
-    [<FaUsers />, '¿Cuántos caben?', 'Unidades publicadas de 28, 43 y 46 pasajeros para cada tamaño de grupo.', '#unidades', 'Ver unidades'],
+    [<FaUsers />, '¿Cuántos caben?', 'Unidades activas de 28, 34 y 46 pasajeros para cada tamaño de grupo.', '#unidades', 'Ver unidades'],
     [<FaMapMarkedAlt />, '¿A dónde van?', 'Playa, pueblos mágicos y rutas desde Guadalajara a toda la República.', '#destinos', 'Ver destinos'],
   ];
   return (
@@ -110,7 +110,7 @@ export function Flota() {
   return (
     <section className="tb-section tb-soft" id="unidades">
       <div className="tb-wrap">
-        <Encabezado eyebrow="Nuestra flota" titulo="Unidades por capacidad" sub="Fotos reales de las unidades publicadas. Confirma disponibilidad para tu fecha." />
+        <Encabezado eyebrow="Nuestra flota" titulo="Unidades por capacidad" sub="Fotos reales de la flota activa publicada en redes. Confirma disponibilidad para tu fecha." />
         <div className="tb-fleet">
           {unidades.map((u) => (
             <article className="tb-unit" key={u.id}>
@@ -154,7 +154,7 @@ export function Selector() {
         <div className="tb-selector-box">
           <strong>{n}<small>pasajeros</small></strong>
           <input aria-label="Número de pasajeros" type="range" min="1" max="80" value={n} onChange={(e) => setN(e.target.value)} />
-          <div className="tb-range-labels"><span>1</span><span>28</span><span>43</span><span>46</span><span>80</span></div>
+          <div className="tb-range-labels"><span>1</span><span>28</span><span>34</span><span>46</span><span>80</span></div>
           <p>Te sugerimos: <b>{sugerida}</b>.</p>
         </div>
       </div>

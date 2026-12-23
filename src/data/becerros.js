@@ -1,6 +1,6 @@
 export const contactos = [
-  { nombre: 'Julio Becerril', telefono: '523317423173', visible: '33 1742 3173' },
   { nombre: 'Luis Becerril', telefono: '523320293049', visible: '33 2029 3049' },
+  { nombre: 'Julio Becerril', telefono: '523317423173', visible: '33 1742 3173' },
   { nombre: 'Carlos Becerril', telefono: '523310219872', visible: '33 1021 9872' },
 ];
 export const principal = contactos[0];
@@ -9,11 +9,11 @@ export const redes = {
   instagram: 'https://www.instagram.com/turisticos_becerros',
 };
 export const unidades = [
-  { id:'olimpico-ca', nombre:'Olímpico 053', capacidad:28, img:'/images/buses/olimpico-ca/webp/0.webp', extra:['Cargadores para celular'] },
-  { id:'olimpico-melon', nombre:'Olímpico 151', capacidad:28, img:'/images/buses/olimpico-melon/webp/0.webp', extra:['W.C.','Cargadores para celular'] },
-  { id:'dorado', nombre:'Dorado 1850', capacidad:43, img:'/images/buses/dorado/webp/0.webp', extra:['W.C.','Amplio espacio para equipaje','Cargadores para celular'] },
-  { id:'paradiso', nombre:'Paradiso', capacidad:46, img:'/images/buses/paradiso/webp/0.webp', extra:['W.C.','Cargadores para celular'] },
-  { id:'viaggio', nombre:'Viaggio', capacidad:46, img:'/images/buses/viaggio/webp/0.webp', extra:['W.C.'] },
+  { id:'halcon-110', nombre:'Halcón 110', capacidad:28, img:'/images/buses/halcon-110/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
+  { id:'jaguar', nombre:'Jaguar', capacidad:34, img:'/images/buses/jaguar/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
+  { id:'paradiso-1850', nombre:'Paradiso 1850', capacidad:46, img:'/images/buses/paradiso-1850/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','TV de entretenimiento'] },
+  { id:'paradiso', nombre:'Paradiso', capacidad:46, img:'/images/buses/paradiso/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
+  { id:'viaggio', nombre:'Viaggio', capacidad:46, img:'/images/buses/viaggio/webp/0.webp', extra:['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB'] },
 ];
 export const destinos = ['Puerto Vallarta','Mazatlán','Manzanillo','Costa Nayarita','Ciudad de México','Pueblos mágicos','Tequila','Mazamitla','Otro destino en la República'];
 export const servicios = [
@@ -24,7 +24,7 @@ export const servicios = [
   ['Empresas y grupos','Viajes de trabajo, convenciones y salidas especiales.'],
   ['Rutas a medida','Salidas desde Guadalajara a toda la República.'],
 ];
-export const amenidades = ['Traslado por autopista','Seguro de viajero','Aire acondicionado','Pantallas de entretenimiento','Bebidas de cortesía','W.C. en unidades equipadas','Cargadores en unidades equipadas'];
+export const amenidades = ['Asientos reclinables','Aire acondicionado','Baño','Cargadores USB','TV de entretenimiento','Bebida de cortesía','Seguro de viajero','Traslado por autopista'];
 export const faqs = [
   ['¿Por qué no hay una tarifa única?','El costo depende del destino, fecha, distancia, duración y capacidad de la unidad. Por eso cotizamos cada viaje.'],
   ['¿Con cuánta anticipación debo apartar?','Entre antes, mejor disponibilidad. Escríbenos con fecha y destino para revisar opciones.'],
@@ -42,7 +42,7 @@ export function linkWhatsApp({telefono=principal.telefono, unidad='', capacidad=
 export function unidadSugerida(pasajeros) {
   const n = Number(pasajeros) || 0;
   if (n <= 28) return 'unidad de 28 pasajeros';
-  if (n <= 43) return 'unidad de 43 pasajeros';
+  if (n <= 34) return 'unidad de 34 pasajeros';
   if (n <= 46) return 'unidad de 46 pasajeros';
   return 'más de una unidad';
 }
