@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { FaRegWindowClose } from 'react-icons/fa';
 //Componentes
 import Navbar from '../components/misc/Navbar';
+import Footer from '../components/misc/Footer';
+import { waLink, quoteMessage } from '../data/site';
 // Importar el CSS de Bootstrap
 import 'bootstrap/dist/css/bootstrap.min.css';
 // Opcional: Importar JavaScript si usas componentes que requieren JavaScript (como modales o tooltips)
@@ -193,19 +195,19 @@ function Buses(){
                         </div>
                         <div className="carousel-inner">
                                 <div className="carousel-item active">
-                                    <img src={busImages.img0} className="imgCarr" alt=""/>
+                                    <img src={busImages.img0} className="imgCarr" alt="Unidad de Turísticos Becerros"/>
                                 </div>
                                 <div className="carousel-item">
-                                    <img src={busImages.img1} className="imgCarr" alt=""/>
+                                    <img src={busImages.img1} className="imgCarr" alt="Unidad de Turísticos Becerros"/>
                                 </div>
                                 <div className="carousel-item">
-                                    <img src={busImages.img2} className="imgCarr" alt=""/>
+                                    <img src={busImages.img2} className="imgCarr" alt="Unidad de Turísticos Becerros"/>
                                 </div>
                                 <div className="carousel-item"> 
-                                    <img src={busImages.img3} className="imgCarr" alt=""/>
+                                    <img src={busImages.img3} className="imgCarr" alt="Unidad de Turísticos Becerros"/>
                                 </div>
                                 <div className="carousel-item"> 
-                                    <img src={busImages.img4} className="imgCarr" alt=""/>
+                                    <img src={busImages.img4} className="imgCarr" alt="Unidad de Turísticos Becerros"/>
                                 </div>
                         </div>
                         <button className="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
@@ -235,23 +237,23 @@ function Buses(){
                         <form>
                         <div className="checkbox-container">
                         <input type="radio" id="checkbox-1" name="custom-radio" onClick={() => setBus("olimpico-ca")}/>
-                        <label for="checkbox-1" className="checkbox-label img-1"></label>
+                        <label htmlFor="checkbox-1" className="checkbox-label img-1"></label>
                         </div>
                         <div className="checkbox-container">
                         <input type="radio" id="checkbox-2" name="custom-radio" onClick={() => setBus("olimpico-melon")}/>
-                        <label for="checkbox-2" className="checkbox-label img-2"></label>
+                        <label htmlFor="checkbox-2" className="checkbox-label img-2"></label>
                         </div>
                         <div className="checkbox-container">
                         <input type="radio" id="checkbox-3" name="custom-radio" onClick={() => setBus("dorado")}/>
-                        <label for="checkbox-3" className="checkbox-label img-3"></label>
+                        <label htmlFor="checkbox-3" className="checkbox-label img-3"></label>
                         </div>
                         <div className="checkbox-container">
                         <input type="radio" id="checkbox-4" name="custom-radio" onClick={() => setBus("paradiso")}/>
-                        <label for="checkbox-4" className="checkbox-label img-4"></label>
+                        <label htmlFor="checkbox-4" className="checkbox-label img-4"></label>
                         </div>
                         <div className="checkbox-container">
                         <input type="radio" id="checkbox-5" name="custom-radio" onClick={() => setBus("viaggio")}/>
-                        <label for="checkbox-5" className="checkbox-label img-5"></label>
+                        <label htmlFor="checkbox-5" className="checkbox-label img-5"></label>
                         </div>
                         </form>
                 </section>
@@ -264,7 +266,12 @@ function Buses(){
                     <img src={busImages.croquis} alt='BUSES'/>
                 </section>
 
+                <section className='container text-center my-4'>
+                    <h2>¿Te gusta esta unidad?</h2>
+                    <a className='btn-tb btn-tb-wa' href={waLink(quoteMessage('una unidad'))} target='_blank' rel='noopener noreferrer'>Cotizar esta unidad por WhatsApp</a>
+                </section>
             </main>
+            <Footer/>
 
         </>
     );
