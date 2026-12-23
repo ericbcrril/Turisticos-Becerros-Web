@@ -7,7 +7,7 @@ export default function Footer() {
     <footer className="tb-footer">
       <div className="tb-wrap tb-footer-grid">
         <div className="tb-footer-brand">
-          <img src="/images/covers/cover.webp" alt="Turísticos Becerros, renta de autobuses" />
+          <img src="/images/logo-becerros-transparente.svg" alt="Turísticos Becerros, renta de autobuses" />
           <p>Porque viajar es vivir, ¡vive hoy!</p>
           <p>Renta de autobuses desde Guadalajara a toda la República.</p>
         </div>
