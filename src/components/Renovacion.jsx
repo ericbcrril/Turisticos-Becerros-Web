@@ -26,17 +26,19 @@ export function Hero() {
   const fotos = [...unidades].reverse();
   const [activa, setActiva] = useState(0);
   const [pausado, setPausado] = useState(false);
-  const [interactuando, setInteractuando] = useState(false);
+  // Solo el botón de pausa detiene la rotación: pausar por hover/focus sobre
+  // todo el hero hacía que nunca cambiara mientras el cursor estaba encima.
+  // Con prefers-reduced-motion el cambio es instantáneo (sin fade, ver CSS).
   useEffect(() => {
-    if (pausado || interactuando || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (pausado) return undefined;
     const id = setInterval(() => setActiva((i) => (i + 1) % fotos.length), 5000);
     return () => clearInterval(id);
-  }, [pausado, interactuando, fotos.length]);
+  }, [pausado, fotos.length]);
   return (
-    <section className="tb-hero" onMouseEnter={() => setInteractuando(true)} onMouseLeave={() => setInteractuando(false)} onFocus={() => setInteractuando(true)} onBlur={() => setInteractuando(false)}>
+    <section className="tb-hero">
       <div className="tb-hero-media" aria-hidden="true">
         {fotos.map((u, i) => (
-          <img key={u.id} className={i === activa ? 'is-active' : ''} src={u.img} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+          <img key={u.id} className={i === activa ? 'is-active' : ''} src={u.img} alt="" loading="eager" decoding="async" />
         ))}
       </div>
       <div className="tb-hero-carousel">
