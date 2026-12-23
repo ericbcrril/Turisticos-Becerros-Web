@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   FaWhatsapp, FaPhoneAlt, FaUsers, FaMapMarkedAlt, FaCalculator,
   FaShieldAlt, FaRoad, FaCheckCircle, FaArrowRight, FaUmbrellaBeach,
   FaLandmark, FaGraduationCap, FaGlassCheers, FaBriefcase, FaRoute,
   FaMapMarkerAlt, FaCalendarAlt, FaStar, FaPause, FaPlay,
+  FaTimes, FaChevronLeft, FaChevronRight, FaImages,
 } from 'react-icons/fa';
 import { contactos, principal, unidades, destinos, destinosGaleria, servicios, amenidades, faqs, linkWhatsApp, unidadSugerida } from '../data/becerros';
 
@@ -123,26 +124,76 @@ export function Servicios() {
   );
 }
 
+function GaleriaUnidad({ unidad, foto, setFoto, cerrar }) {
+  const fotos = unidad.galeria;
+  const mover = useCallback((d) => setFoto((f) => (f + d + fotos.length) % fotos.length), [fotos.length, setFoto]);
+  const cerrarRef = useRef(null);
+  useEffect(() => {
+    cerrarRef.current?.focus();
+    const anterior = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const tecla = (e) => {
+      if (e.key === 'Escape') cerrar();
+      if (e.key === 'ArrowRight') mover(1);
+      if (e.key === 'ArrowLeft') mover(-1);
+    };
+    window.addEventListener('keydown', tecla);
+    return () => { document.body.style.overflow = anterior; window.removeEventListener('keydown', tecla); };
+  }, [cerrar, mover]);
+  return (
+    <div className="tb-lightbox" role="dialog" aria-modal="true" aria-label={`Galería de fotos de ${unidad.nombre}`} onClick={cerrar}>
+      <div className="tb-lightbox-box" onClick={(e) => e.stopPropagation()}>
+        <div className="tb-lightbox-head">
+          <strong>{unidad.nombre} · {unidad.capacidad} pasajeros</strong>
+          <span aria-live="polite">{foto + 1} / {fotos.length}</span>
+          <button type="button" ref={cerrarRef} className="tb-lightbox-close" onClick={cerrar} aria-label="Cerrar galería"><FaTimes /></button>
+        </div>
+        <div className="tb-lightbox-stage">
+          <button type="button" className="tb-lightbox-nav" onClick={() => mover(-1)} aria-label="Foto anterior"><FaChevronLeft /></button>
+          <img src={fotos[foto]} alt={`${unidad.nombre} de Turísticos Becerros, foto ${foto + 1} de ${fotos.length}`} />
+          <button type="button" className="tb-lightbox-nav" onClick={() => mover(1)} aria-label="Foto siguiente"><FaChevronRight /></button>
+        </div>
+        <div className="tb-lightbox-thumbs">
+          {fotos.map((src, i) => (
+            <button type="button" key={src} className={i === foto ? 'is-active' : ''} onClick={() => setFoto(i)} aria-label={`Ver foto ${i + 1} de ${unidad.nombre}`} aria-current={i === foto}>
+              <img loading="lazy" src={src} alt="" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Flota() {
+  const [galeria, setGaleria] = useState(null);
+  const [foto, setFoto] = useState(0);
+  const abrir = (u) => { setFoto(0); setGaleria(u); };
+  const cerrar = useCallback(() => setGaleria(null), []);
   return (
     <section className="tb-section tb-soft" id="unidades">
       <div className="tb-wrap">
-        <Encabezado eyebrow="Nuestra flota" titulo="Unidades por capacidad" sub="Fotos reales de la flota activa publicada en redes. Confirma disponibilidad para tu fecha." />
+        <Encabezado eyebrow="Nuestra flota" titulo="Unidades por capacidad" sub="Toca una unidad para ver su galería de fotos. Confirma disponibilidad para tu fecha." />
         <div className="tb-fleet">
           {unidades.map((u) => (
             <article className="tb-unit" key={u.id}>
-              <div className="tb-unit-media">
+              <button type="button" className="tb-unit-media tb-unit-open" onClick={() => abrir(u)} aria-label={`Ver galería de fotos de ${u.nombre}`}>
                 <img loading="lazy" src={u.img} alt={`Unidad ${u.nombre} de Turísticos Becerros`} />
                 <span className="tb-capacity"><FaUsers /> {u.capacidad} pasajeros</span>
-              </div>
+                <span className="tb-unit-photos"><FaImages /> {u.galeria.length} fotos</span>
+              </button>
               <div className="tb-unit-body">
                 <h3>{u.nombre}</h3>
                 <ul>{u.extra.map((e) => <li key={e}><FaCheckCircle /> {e}</li>)}</ul>
-                <BotonWA className="btn-wa btn-small" unidad={u.nombre} capacidad={u.capacidad}>Cotizar esta unidad</BotonWA>
+                <div className="tb-unit-actions">
+                  <button type="button" className="btn-gallery" onClick={() => abrir(u)}><FaImages /> Ver fotos</button>
+                  <BotonWA className="btn-wa btn-small" unidad={u.nombre} capacidad={u.capacidad}>Cotizar esta unidad</BotonWA>
+                </div>
               </div>
             </article>
           ))}
         </div>
+        {galeria && <GaleriaUnidad unidad={galeria} foto={foto} setFoto={setFoto} cerrar={cerrar} />}
         <div className="tb-table-wrap">
           <table className="tb-table">
             <thead><tr><th>Unidad</th><th>Capacidad</th><th>Extra</th></tr></thead>
