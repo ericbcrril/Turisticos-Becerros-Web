@@ -1,3 +1,39 @@
-import { FaFacebook, FaInstagram } from 'react-icons/fa';
-import { redes } from '../../data/becerros';
-export default function Footer(){return <footer className="footer"><section className="footer-top"><div className="footer-text"><p><strong>Turísticos Becerros</strong><br/>Porque viajar es vivir, ¡vive hoy!<br/>Renta de autobuses desde Guadalajara.</p></div><div className="footer-social"><h2>Nuestras redes</h2><div style={{display:'flex',gap:24}}><a className="social-link" href={redes.facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><FaFacebook className="social-icon"/></a><a className="social-link" href={redes.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><FaInstagram className="social-icon"/></a></div></div></section><section className="footer-bottom">© {new Date().getFullYear()} Turísticos Becerros</section></footer>}
+import { Link } from 'react-router-dom';
+import { FaFacebook, FaInstagram, FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
+import { redes, principal, linkWhatsApp } from '../../data/becerros';
+
+export default function Footer() {
+  return (
+    <footer className="tb-footer">
+      <div className="tb-wrap tb-footer-grid">
+        <div className="tb-footer-brand">
+          <img src="/images/covers/cover.webp" alt="Turísticos Becerros, renta de autobuses" />
+          <p>Porque viajar es vivir, ¡vive hoy!</p>
+          <p>Renta de autobuses desde Guadalajara a toda la República.</p>
+        </div>
+        <div>
+          <h2>Explora</h2>
+          <Link to="/">Inicio</Link>
+          <Link to="/unidades">Unidades</Link>
+          <Link to="/contactanos">Cotizar</Link>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <a href={linkWhatsApp()} target="_blank" rel="noreferrer"><FaWhatsapp /> WhatsApp</a>
+          <a href={`tel:+${principal.telefono}`}><FaPhoneAlt /> {principal.visible}</a>
+          <p>Guadalajara, Jalisco</p>
+        </div>
+        <div>
+          <h2>Síguenos</h2>
+          <div className="tb-social">
+            <a href={redes.facebook} target="_blank" rel="noreferrer" aria-label="Facebook de Turísticos Becerros"><FaFacebook /></a>
+            <a href={redes.instagram} target="_blank" rel="noreferrer" aria-label="Instagram de Turísticos Becerros"><FaInstagram /></a>
+          </div>
+        </div>
+      </div>
+      <div className="tb-footer-bottom">
+        <div className="tb-wrap">© {new Date().getFullYear()} Turísticos Becerros · Renta de autobuses</div>
+      </div>
+    </footer>
+  );
+}
