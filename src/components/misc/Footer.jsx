@@ -32,7 +32,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="tb-footer-bottom">
-        <div className="tb-wrap">© {new Date().getFullYear()} <a href="https://www.instagram.com/bubolabs.dev" target="_blank" rel="noreferrer">BuboLabs</a> · Todos los derechos reservados</div>
+        <div className="tb-wrap">© {new Date().getFullYear()} <a className="tb-bubolabs" href="https://bsitescomp.com" target="_blank" rel="noreferrer"><img src="/images/bubolabs-ojos.svg" alt="" aria-hidden="true" />BuboLabs</a> · Todos los derechos reservados</div>
       </div>
     </footer>
   );
