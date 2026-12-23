@@ -1,7 +1,7 @@
 export const contactos = [
+  { nombre: 'Julio Becerril', telefono: '523317423173', visible: '33 1742 3173' },
   { nombre: 'Luis Becerril', telefono: '523320293049', visible: '33 2029 3049' },
-  { nombre: 'Carlos', telefono: '523310219872', visible: '33 1021 9872' },
-  { nombre: 'Julio', telefono: '523317423173', visible: '33 1742 3173' },
+  { nombre: 'Carlos Becerril', telefono: '523310219872', visible: '33 1021 9872' },
 ];
 export const principal = contactos[0];
 export const redes = {
