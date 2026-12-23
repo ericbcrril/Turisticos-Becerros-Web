@@ -1,4 +1,6 @@
 import React from 'react';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import './renovacion.css';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 //Views
 import Home from './views/Home';
