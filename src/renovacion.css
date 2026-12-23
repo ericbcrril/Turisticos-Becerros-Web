@@ -391,8 +391,9 @@ a { -webkit-tap-highlight-color: transparent; }
   margin: 0 0 12px; color: rgba(255,255,255,.78); text-decoration: none; transition: .2s ease;
 }
 .tb-footer a:hover { color: #fff; transform: translateX(2px); }
-.tb-footer-brand img { width: min(250px, 100%); }
-.tb-footer-brand p:first-of-type { color: #fff; font-weight: 800; }
+.tb-footer-brand img { display: block; width: min(250px, 100%); }
+.tb-footer-brand p:first-of-type { margin: 22px 0 10px; color: #fff; font-weight: 800; }
+.tb-footer-brand p:last-of-type { margin: 0; }
 .tb-social { display: flex; gap: 12px; }
 .tb-social a {
   display: grid; place-items: center; width: 46px; height: 46px; margin: 0;
