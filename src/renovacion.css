@@ -403,8 +403,9 @@ a { -webkit-tap-highlight-color: transparent; }
 .tb-footer-bottom { border-top: 1px solid rgba(255,255,255,.13); padding: 20px 0; font-size: .92rem; }
 .tb-footer-bottom a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .tb-footer-bottom a:hover { color: #fff; }
-.tb-footer-bottom .tb-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1.4; }
-.tb-bubolabs { display: inline-flex; align-items: center; justify-content: center; gap: 7px; line-height: 1; }
+.tb-footer-bottom .tb-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; text-align: center; line-height: 1; }
+.tb-footer-bottom .tb-wrap > span { display: inline-flex; align-items: center; min-height: 30px; line-height: 1; }
+.tb-bubolabs { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 30px; line-height: 1; transform: translateY(3px); }
 .tb-bubolabs img { width: auto; height: 30px; display: block; flex: none; }
 .tb-float {
   position: fixed; right: 20px; bottom: 20px; z-index: 60;
