@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   FaWhatsapp, FaPhoneAlt, FaUsers, FaMapMarkedAlt, FaCalculator,
   FaShieldAlt, FaRoad, FaCheckCircle, FaArrowRight, FaUmbrellaBeach,
   FaLandmark, FaGraduationCap, FaGlassCheers, FaBriefcase, FaRoute,
-  FaMapMarkerAlt, FaCalendarAlt, FaStar,
+  FaMapMarkerAlt, FaCalendarAlt, FaStar, FaPause, FaPlay,
 } from 'react-icons/fa';
 import { contactos, principal, unidades, destinos, servicios, amenidades, faqs, linkWhatsApp, unidadSugerida } from '../data/becerros';
 
@@ -22,10 +22,27 @@ const Encabezado = ({ eyebrow, titulo, sub, claro = false }) => (
 );
 
 export function Hero() {
+  const fotos = [...unidades].reverse();
+  const [activa, setActiva] = useState(0);
+  const [pausado, setPausado] = useState(false);
+  const [interactuando, setInteractuando] = useState(false);
+  useEffect(() => {
+    if (pausado || interactuando || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const id = setInterval(() => setActiva((i) => (i + 1) % fotos.length), 5000);
+    return () => clearInterval(id);
+  }, [pausado, interactuando, fotos.length]);
   return (
-    <section className="tb-hero">
+    <section className="tb-hero" onMouseEnter={() => setInteractuando(true)} onMouseLeave={() => setInteractuando(false)} onFocus={() => setInteractuando(true)} onBlur={() => setInteractuando(false)}>
       <div className="tb-hero-media" aria-hidden="true">
-        <img src="/images/buses/viaggio/0.svg" alt="" />
+        {fotos.map((u, i) => (
+          <img key={u.id} className={i === activa ? 'is-active' : ''} src={u.img} alt="" loading={i === 0 ? 'eager' : 'lazy'} />
+        ))}
+      </div>
+      <div className="tb-hero-carousel">
+        <span aria-live="polite">{fotos[activa].nombre} · {fotos[activa].capacidad} pasajeros</span>
+        <button type="button" onClick={() => setPausado((v) => !v)} aria-label={pausado ? 'Reanudar cambio de fotos del hero' : 'Pausar cambio de fotos del hero'} aria-pressed={pausado}>
+          {pausado ? <FaPlay /> : <FaPause />}
+        </button>
       </div>
       <div className="tb-wrap tb-hero-content">
         <p className="tb-hero-badge"><FaStar /> Renta de autobuses · Guadalajara, Jalisco</p>
