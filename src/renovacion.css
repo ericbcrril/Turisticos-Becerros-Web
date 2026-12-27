@@ -507,3 +507,21 @@ main[style] { padding-top: 74px !important; }
   .tb-lightbox-nav:last-child { right: 6px; }
   .tb-lightbox-thumbs button { width: 68px; height: 50px; }
 }
+
+/* Páginas por unidad /unidades/:id */
+.tb-unit-detail-head { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+.tb-unit-detail-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 24px; box-shadow: 0 24px 60px rgba(23,73,77,.25); }
+.tb-unit-extra { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 24px; }
+.tb-unit-extra svg, .tb-amenities svg { color: #28797d; }
+.tb-unit-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.tb-unit-gallery figure { margin: 0; }
+.tb-unit-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; background: #17494d; }
+.tb-unit-gallery figcaption { padding: 8px 4px; font-weight: 700; color: #17494d; }
+.tb-ad-slot { width: min(860px, calc(100% - 32px)); margin: 8px auto; padding: 18px; text-align: center; border: 1px dashed #28797d; border-radius: 16px; color: #17494d; background: #f4f8f8; }
+.tb-ad-slot span { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: #28797d; font-weight: 800; }
+.tb-note { font-size: .92rem; opacity: .85; }
+.tb-other-units { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.tb-other-units a { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border: 2px solid #28797d; border-radius: 999px; color: #17494d; font-weight: 800; text-decoration: none; }
+.tb-other-units a:hover { background: #28797d; color: #fff; }
+@media (max-width: 860px) { .tb-unit-detail-head { grid-template-columns: 1fr; } .tb-unit-gallery { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .tb-unit-gallery { grid-template-columns: 1fr; } .tb-unit-extra { grid-template-columns: 1fr; } }

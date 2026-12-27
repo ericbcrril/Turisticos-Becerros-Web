@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   FaWhatsapp, FaPhoneAlt, FaUsers, FaMapMarkedAlt, FaCalculator,
   FaShieldAlt, FaRoad, FaCheckCircle, FaArrowRight, FaUmbrellaBeach,
@@ -189,6 +190,7 @@ export function Flota() {
                 <ul>{u.extra.map((e) => <li key={e}><FaCheckCircle /> {e}</li>)}</ul>
                 <div className="tb-unit-actions">
                   <button type="button" className="btn-gallery" onClick={() => abrir(u)}><FaImages /> Ver fotos</button>
+                  <Link className="btn-gallery" to={`/unidades/${u.id}`}>Más info e historia</Link>
                   <BotonWA className="btn-wa btn-small" unidad={u.nombre} capacidad={u.capacidad}>Cotizar esta unidad</BotonWA>
                 </div>
               </div>
@@ -201,7 +203,7 @@ export function Flota() {
             <thead><tr><th>Unidad</th><th>Capacidad</th><th>Extra</th></tr></thead>
             <tbody>
               {unidades.map((u) => (
-                <tr key={u.id}><td>{u.nombre}</td><td>{u.capacidad} pasajeros</td><td>{u.extra.join(', ')}</td></tr>
+                <tr key={u.id}><td><Link to={`/unidades/${u.id}`}>{u.nombre}</Link></td><td>{u.capacidad} pasajeros</td><td>{u.extra.join(', ')}</td></tr>
               ))}
             </tbody>
           </table>
@@ -247,7 +249,7 @@ export function Destinos() {
               <div className="tb-destination-body">
                 <h3><FaMapMarkerAlt /> {d.nombre}</h3>
                 <p>{d.linea}</p>
-                <BotonWA className="btn-wa btn-small" destino={d.nombre}>Cotizar a {d.nombre}</BotonWA>
+                <div className="tb-unit-actions"><Link className="btn-gallery" to={`/destinos/${d.id}`}>Ver destino</Link><BotonWA className="btn-wa btn-small" destino={d.nombre}>Cotizar a {d.nombre}</BotonWA></div>
               </div>
             </article>
           ))}
