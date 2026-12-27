@@ -517,8 +517,6 @@ main[style] { padding-top: 74px !important; }
 .tb-unit-gallery figure { margin: 0; }
 .tb-unit-gallery img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 16px; background: #17494d; }
 .tb-unit-gallery figcaption { padding: 8px 4px; font-weight: 700; color: #17494d; }
-.tb-ad-slot { width: min(860px, calc(100% - 32px)); margin: 8px auto; padding: 18px; text-align: center; border: 1px dashed #28797d; border-radius: 16px; color: #17494d; background: #f4f8f8; }
-.tb-ad-slot span { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: #28797d; font-weight: 800; }
 .tb-note { font-size: .92rem; opacity: .85; }
 .tb-other-units { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .tb-other-units a { display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border: 2px solid #28797d; border-radius: 999px; color: #17494d; font-weight: 800; text-decoration: none; }
