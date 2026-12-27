@@ -28,12 +28,6 @@ function useSeo(titulo, descripcion, img, jsonLd) {
   }, [titulo, descripcion, img, jsonLd]);
 }
 
-const AdSlot = () => (
-  <aside className="tb-ad-slot" aria-label="Publicidad">
-    <span>Publicidad</span>
-    <p>Espacio para patrocinadores locales de Guadalajara y la ruta.</p>
-  </aside>
-);
 
 export function DestinosIndice() {
   useSeo('Destinos frecuentes desde Guadalajara | Turísticos Becerros',
@@ -61,7 +55,6 @@ export function DestinosIndice() {
           ))}
         </div>
       </div></section>
-      <AdSlot />
     </main><Footer /><Flotante /></>
   );
 }
@@ -112,7 +105,6 @@ export function DestinoDetalle() {
         <p className="tb-note">Tiempos aproximados de referencia; el tiempo real depende de tu punto de salida, paradas y tráfico. El costo se cotiza por viaje según fecha, pasajeros y duración, sin precios inventados.</p>
       </div></section>
 
-      <AdSlot />
 
       <section className="tb-section"><div className="tb-wrap">
         <h2 className="tb-title">Elige unidad para {destino.nombre}</h2>

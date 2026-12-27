@@ -81,12 +81,6 @@ export default function UnidadDetalle() {
           </div>
         </section>
 
-        {/* Espacio publicitario discreto: lejos del CTA y del cotizador.
-            Aquí va el bloque de AdSense/patrocinador cuando se active la monetización. */}
-        <aside className="tb-ad-slot" aria-label="Publicidad">
-          <span>Publicidad</span>
-          <p>Espacio para patrocinadores locales de Guadalajara y la ruta.</p>
-        </aside>
 
         <section className="tb-section tb-soft">
           <div className="tb-wrap tb-narrow">
